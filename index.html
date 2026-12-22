@@ -1,0 +1,25 @@
+<!doctype html><html lang="it"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Le mie finanze</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><meta name="theme-color" content="#cdbbe8">
+<style>
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 "Avenir Next",Nunito,system-ui,sans-serif;background:#f3eefb;color:#3b3050;padding:0 12px 90px}
+main{max-width:1100px;margin:auto}h1{font-weight:600}h2{font-size:1.05rem;margin:0 0 8px}
+nav,.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));margin:12px 0}
+.card{background:#fff;border-radius:18px;padding:16px;box-shadow:0 3px 14px #7b5ea714;overflow:auto}
+.kpi{display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));margin:12px 0}.kpi div{background:#fff;border-radius:16px;padding:12px}.kpi b{display:block;font-size:1.3rem}
+button,input,select{font:inherit;color:inherit;border:1px solid #ddd3ee;border-radius:10px;padding:8px 11px;background:#fff;max-width:100%}
+button{cursor:pointer}.on,.pri{background:#cdbbe8;border-color:#cdbbe8}
+table{width:100%;border-collapse:collapse}td,th{padding:6px;border-bottom:1px solid #eee;text-align:left}
+progress{width:100%;accent-color:#a88bd6}.warn{background:#ffe3d3}.bad{background:#f6cdd5}
+dialog{border:0;border-radius:20px;width:min(440px,94vw)}dialog label{display:block;margin:6px 0}dialog label>*{width:100%}
+.fab{position:fixed;bottom:14px;left:12px;right:12px;display:flex;gap:10px;justify-content:center}.fab button{flex:1;max-width:220px;box-shadow:0 4px 14px #7b5ea744}
+</style>
+<main><h1>Le mie finanze</h1><nav id="nav"></nav>
+<p class="row"><input type="month" id="mese"><input id="quick" placeholder="45 euro supermercato oggi" style="flex:1"><button class="pri" id="qb">Aggiungi</button></p>
+<div id="app"></div></main>
+<div class="fab"><button class="pri" onclick="edit({kind:'S'})">+ Spesa</button><button style="background:#cfe3d0" onclick="edit({kind:'E'})">+ Entrata</button></div>
+<dialog id="dlg"></dialog>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="app.js"></script>
+<script>if('serviceWorker'in navigator&&location.protocol!='file:')navigator.serviceWorker.register('sw.js')</script>
